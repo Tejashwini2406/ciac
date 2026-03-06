@@ -1,0 +1,130 @@
+[
+  {
+    "id": "boat-001",
+    "name": "MV Sea Breeze",
+    "lat": 18.9000,
+    "lon": 72.9000,
+    "status": "online",
+    "speed_kn": 14.2,
+    "last_seen": "2025-11-14T09:30:00Z",
+    "alerts": []
+  },
+  {
+    "id": "boat-002",
+    "name": "MV Ocean Guardian",
+    "lat": 19.0500,
+    "lon": 72.9300,
+    "status": "online",
+    "speed_kn": 8.5,
+    "last_seen": "2025-11-14T09:35:00Z",
+    "alerts": [
+      {
+        "id": "a-1001",
+        "severity": "high",
+        "message": "Engine temperature high",
+        "time": "2025-11-14T09:25:00Z"
+      }
+    ]
+  },
+  {
+    "id": "boat-003",
+    "name": "MV Coastal Explorer",
+    "lat": 18.4500,
+    "lon": 73.7000,
+    "status": "idle",
+    "speed_kn": 0.0,
+    "last_seen": "2025-11-14T08:45:00Z",
+    "alerts": []
+  },
+  {
+    "id": "boat-004",
+    "name": "MV Monsoon Voyager",
+    "lat": 9.8000,
+    "lon": 76.1500,
+    "status": "online",
+    "speed_kn": 12.3,
+    "last_seen": "2025-11-14T09:32:00Z",
+    "alerts": []
+  },
+  {
+    "id": "boat-005",
+    "name": "MV Arabian Tides",
+    "lat": 15.2500,
+    "lon": 73.7000,
+    "status": "online",
+    "speed_kn": 10.5,
+    "last_seen": "2025-11-14T09:28:00Z",
+    "alerts": [
+      {
+        "id": "a-2001",
+        "severity": "critical",
+        "message": "Navigation system failure",
+        "time": "2025-11-14T09:10:00Z"
+      }
+    ]
+  },
+  {
+    "id": "boat-006",
+    "name": "MV Bay Cruiser",
+    "lat": 13.0000,
+    "lon": 80.4000,
+    "status": "online",
+    "speed_kn": 11.8,
+    "last_seen": "2025-11-14T09:33:00Z",
+    "alerts": []
+  },
+  {
+    "id": "boat-007",
+    "name": "MV Eastern Wave",
+    "lat": 17.6000,
+    "lon": 83.3500,
+    "status": "offline",
+    "speed_kn": 0.0,
+    "last_seen": "2025-11-14T06:15:00Z",
+    "alerts": [
+      {
+        "id": "a-3001",
+        "severity": "critical",
+        "message": "Vessel offline - last contact 3h ago",
+        "time": "2025-11-14T06:15:00Z"
+      }
+    ]
+  },
+  {
+    "id": "boat-008",
+    "name": "MV Dharma Explorer",
+    "lat": 21.0500,
+    "lon": 72.9500,
+    "status": "idle",
+    "speed_kn": 0.0,
+    "last_seen": "2025-11-14T09:20:00Z",
+    "alerts": []
+  },
+  {
+    "id": "boat-009",
+    "name": "MV Neptune's Trail",
+    "lat": 11.7500,
+    "lon": 79.9500,
+    "status": "online",
+    "speed_kn": 15.2,
+    "last_seen": "2025-11-14T09:34:00Z",
+    "alerts": [
+      {
+        "id": "a-4001",
+        "severity": "medium",
+        "message": "Fuel level low",
+        "time": "2025-11-14T09:15:00Z"
+      }
+    ]
+  },
+  {
+    "id": "boat-010",
+    "name": "MV Coral Guardian",
+    "lat": 13.0000,
+    "lon": 80.3500,
+    "status": "online",
+    "speed_kn": 9.7,
+    "last_seen": "2025-11-14T09:31:00Z",
+    "alerts": []
+  }
+]

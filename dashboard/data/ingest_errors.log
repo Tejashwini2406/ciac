@@ -1,0 +1,9 @@
+2025-11-16T03:45:12.678512 EXCEPTION:
+Traceback (most recent call last):
+  File "/home/wini/ciac/dashboard/receiver_socketio.py", line 39, in ingest
+    socketio.emit("telemetry", payload, broadcast=True)
+  File "/home/wini/ciac/venv/lib/python3.12/site-packages/flask_socketio/__init__.py", line 472, in emit
+    self.server.emit(event, *args, namespace=namespace, to=to,
+TypeError: Server.emit() got an unexpected keyword argument 'broadcast'
+
+

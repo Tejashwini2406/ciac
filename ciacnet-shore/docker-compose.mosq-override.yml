@@ -1,0 +1,8 @@
+version: "3.8"
+services:
+  mosquitto:
+    healthcheck:
+      test: ["CMD-SHELL", "sh -c '</dev/tcp/127.0.0.1/1883' || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

@@ -1,0 +1,89 @@
+version: '3.8'
+
+services:
+  # PostgreSQL (arm-friendly image)
+  postgres:
+    image: postgres:15-alpine
+    container_name: ciac-postgres-pi
+    environment:
+      POSTGRES_DB: ciac
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./docker/init_db.sql:/docker-entrypoint-initdb.d/init_db.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # MQTT Broker (Mosquitto)
+  mosquitto:
+    image: eclipse-mosquitto:2.0
+    container_name: ciac-mqtt-pi
+    ports:
+      - "1883:1883"
+    volumes:
+      - mosquitto_data:/mosquitto/data
+      - mosquitto_logs:/mosquitto/log
+    # No healthcheck to avoid blocking startup in constrained/demo environments
+
+  # MinIO (S3-compatible storage)
+  minio:
+    image: minio/minio:latest
+    container_name: ciac-minio-pi
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    ports:
+      - "9000:9000"
+      - "9002:9002"
+    volumes:
+      - minio_data:/data
+    command: server /data --console-address ":9002"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # CIAC-Net Shore API
+  app:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: ciac-app-pi
+    environment:
+      POSTGRES_URL: postgresql://postgres:postgres@postgres:5432/ciac
+      MQTT_BROKER: mosquitto
+      MQTT_PORT: 1883
+      MINIO_ENDPOINT: minio:9000
+      MINIO_ACCESS_KEY: minioadmin
+      MINIO_SECRET_KEY: minioadmin
+      LOG_LEVEL: INFO
+    ports:
+      - "8000:8000"
+    depends_on:
+      - postgres
+      - mosquitto
+      - minio
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    volumes:
+      - ./model_registry:/app/model_registry
+
+volumes:
+  postgres_data:
+  mosquitto_data:
+  mosquitto_logs:
+  minio_data:
+
+networks:
+  default:
+    name: ciac-network-pi

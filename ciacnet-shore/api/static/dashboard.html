@@ -1,0 +1,114 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>CIAC-Net Live Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-sA+e2j0bXk7XvYj1gGg1QxvW8bqk9Q4f1iP5p9Zg+8M="
+      crossorigin=""
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css"
+    />
+    <style>
+      body { font-family: Arial, sans-serif; margin: 0; }
+      #map { height: 80vh; width: 100%; }
+      #log { height: 20vh; overflow: auto; padding: 8px; background: #f7f7f7; }
+      h2 { margin: 8px; }
+    </style>
+  </head>
+  <body>
+    <h2>CIAC-Net Live Dashboard (Demo)</h2>
+    <div id="map"></div>
+    <div id="log"></div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+    <script>
+      const logEl = document.getElementById('log');
+      function log(msg){
+        const p = document.createElement('div');
+        p.textContent = '[' + new Date().toLocaleTimeString() + '] ' + msg;
+        logEl.prepend(p);
+      }
+
+      // Create map centered near Mumbai by default
+      const map = L.map('map').setView([19.0, 72.85], 11);
+
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '&copy; OpenStreetMap contributors'
+      }).addTo(map);
+
+      // Marker cluster group
+      const markerClusterGroup = L.markerClusterGroup({
+        maxClusterRadius: 50
+      });
+      map.addLayer(markerClusterGroup);
+
+      // Marker store keyed by device_id
+      const markers = {};
+      const boatData = {};
+
+      function upsertBoat(device_id, lat, lon, payload){
+        const key = device_id;
+        boatData[key] = {device_id, lat, lon, timestamp: new Date().toISOString()};
+
+        const popup = `<div style="font-size:0.85em">
+          <strong>${device_id}</strong><br/>
+          Lat: ${lat.toFixed(4)}<br/>
+          Lon: ${lon.toFixed(4)}<br/>
+          Updated: ${new Date().toLocaleTimeString()}
+        </div>`;
+
+        if(markers[key]){
+          markerClusterGroup.removeLayer(markers[key]);
+        } else {
+          const m = L.circleMarker([lat, lon], {
+            radius: 8,
+            fillColor: '#ff7800',
+            color: '#000',
+            weight: 2,
+            opacity: 1,
+            fillOpacity: 0.8
+          });
+          m.bindPopup(popup);
+          markers[key] = m;
+        }
+
+        markers[key].setLatLng([lat, lon]);
+        markers[key].bindPopup(popup);
+        markerClusterGroup.addLayer(markers[key]);
+      }
+
+      const ws = new WebSocket((location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + '/ws/boats');
+      ws.onopen = () => log('Connected to WS');
+      ws.onmessage = (ev) => {
+        try{
+          const msg = JSON.parse(ev.data);
+          log('Uplink received from ' + (msg.payload.device_id || 'unknown'));
+          // Expecting payload structure { topic: ..., payload: { device_id, gps_lat, gps_lon, ... } }
+          const payload = msg.payload || {};
+          const device_id = payload.device_id || (payload.device && payload.device.id) || 'unknown';
+          const lat = parseFloat(payload.gps_lat || payload.lat || payload.latitude || 0);
+          const lon = parseFloat(payload.gps_lon || payload.lon || payload.longitude || 0);
+          if(!isNaN(lat) && !isNaN(lon) && lat !== 0 && lon !== 0){
+            upsertBoat(device_id, lat, lon, payload);
+          }
+        } catch (e){
+          log('Failed to parse WS message');
+        }
+      };
+      ws.onclose = () => log('WS closed');
+      ws.onerror = (e) => log('WS error');
+    </script>
+  </body>
+</html>

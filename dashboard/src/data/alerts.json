@@ -1,0 +1,162 @@
+[
+  {
+    "id": "a-1001",
+    "boat_id": "boat-002",
+    "boat_name": "MV Ocean Guardian",
+    "severity": "high",
+    "message": "Engine temperature high",
+    "time": "2025-11-14T09:25:00Z"
+  },
+  {
+    "id": "a-1002",
+    "boat_id": "boat-002",
+    "boat_name": "MV Ocean Guardian",
+    "severity": "medium",
+    "message": "Battery voltage dropping",
+    "time": "2025-11-14T08:50:00Z"
+  },
+  {
+    "id": "a-2001",
+    "boat_id": "boat-005",
+    "boat_name": "MV Arabian Tides",
+    "severity": "critical",
+    "message": "Navigation system failure",
+    "time": "2025-11-14T09:10:00Z"
+  },
+  {
+    "id": "a-2002",
+    "boat_id": "boat-005",
+    "boat_name": "MV Arabian Tides",
+    "severity": "high",
+    "message": "GPS signal lost",
+    "time": "2025-11-14T08:55:00Z"
+  },
+  {
+    "id": "a-3001",
+    "boat_id": "boat-007",
+    "boat_name": "MV Eastern Wave",
+    "severity": "critical",
+    "message": "Vessel offline - last contact 3h ago",
+    "time": "2025-11-14T06:15:00Z"
+  },
+  {
+    "id": "a-4001",
+    "boat_id": "boat-009",
+    "boat_name": "MV Neptune's Trail",
+    "severity": "medium",
+    "message": "Fuel level low",
+    "time": "2025-11-14T09:15:00Z"
+  },
+  {
+    "id": "a-4002",
+    "boat_id": "boat-009",
+    "boat_name": "MV Neptune's Trail",
+    "severity": "low",
+    "message": "Routine maintenance due",
+    "time": "2025-11-14T07:30:00Z"
+  },
+  {
+    "id": "a-5001",
+    "boat_id": "boat-001",
+    "boat_name": "MV Sea Breeze",
+    "severity": "low",
+    "message": "Software update available",
+    "time": "2025-11-14T08:00:00Z"
+  },
+  {
+    "id": "a-6001",
+    "boat_id": "boat-004",
+    "boat_name": "MV Monsoon Voyager",
+    "severity": "medium",
+    "message": "Water ingress detected - bilge pump activated",
+    "time": "2025-11-14T09:20:00Z"
+  },
+  {
+    "id": "a-7001",
+    "boat_id": "boat-006",
+    "boat_name": "MV Bay Cruiser",
+    "severity": "low",
+    "message": "Autopilot minor drift detected",
+    "time": "2025-11-14T09:00:00Z"
+  },
+  {
+    "id": "a-8001",
+    "boat_id": "boat-003",
+    "boat_name": "MV Coastal Explorer",
+    "severity": "medium",
+    "message": "Engine coolant temperature warning",
+    "time": "2025-11-14T08:40:00Z"
+  },
+  {
+    "id": "a-9001",
+    "boat_id": "boat-008",
+    "boat_name": "MV Dharma Explorer",
+    "severity": "high",
+    "message": "Radar malfunction",
+    "time": "2025-11-14T07:50:00Z"
+  },
+  {
+    "id": "a-10001",
+    "boat_id": "boat-010",
+    "boat_name": "MV Coral Guardian",
+    "severity": "low",
+    "message": "Speed log offline",
+    "time": "2025-11-14T08:30:00Z"
+  },
+  {
+    "id": "a-11001",
+    "boat_id": "boat-001",
+    "boat_name": "MV Sea Breeze",
+    "severity": "medium",
+    "message": "Excessive fuel consumption",
+    "time": "2025-11-14T07:45:00Z"
+  },
+  {
+    "id": "a-12001",
+    "boat_id": "boat-002",
+    "boat_name": "MV Ocean Guardian",
+    "severity": "high",
+    "message": "Propeller vibration detected",
+    "time": "2025-11-14T09:05:00Z"
+  },
+  {
+    "id": "a-13001",
+    "boat_id": "boat-004",
+    "boat_name": "MV Monsoon Voyager",
+    "severity": "critical",
+    "message": "Hull pressure anomaly",
+    "time": "2025-11-14T08:20:00Z"
+  },
+  {
+    "id": "a-14001",
+    "boat_id": "boat-006",
+    "boat_name": "MV Bay Cruiser",
+    "severity": "medium",
+    "message": "Emergency beacon test initiated",
+    "time": "2025-11-14T08:15:00Z"
+  },
+  {
+    "id": "a-15001",
+    "boat_id": "boat-009",
+    "boat_name": "MV Neptune's Trail",
+    "severity": "high",
+    "message": "Fish finder offline",
+    "time": "2025-11-14T08:05:00Z"
+  },
+  {
+    "id": "a-16001",
+    "boat_id": "boat-003",
+    "boat_name": "MV Coastal Explorer",
+    "severity": "low",
+    "message": "Chart update recommended",
+    "time": "2025-11-14T07:55:00Z"
+  },
+  {
+    "id": "a-17001",
+    "boat_id": "boat-005",
+    "boat_name": "MV Arabian Tides",
+    "severity": "low",
+    "message": "Backup power system test due",
+    "time": "2025-11-14T07:40:00Z"
+  }
+]
